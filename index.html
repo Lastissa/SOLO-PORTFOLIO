@@ -45,6 +45,7 @@
 </head>
 
 <body>
+
     <header class="main-header">
         <a href="/">
             <img src="images/hero-img.png" alt="" class="hero-image" width="100" height="100">
@@ -71,7 +72,7 @@
         <button class="theme-change" id="theme-change">
             <img src="images/dark-mode.svg" alt="light mode icon" width="30" height="40">
         </button>
-        <button class="theme-change menu-icon">
+        <button class="theme-change menu-icon" id="menu-icon">
             <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="28"
@@ -89,6 +90,38 @@
             </svg>
         </button>
     </header>
+
+    <!-- Drawer for mobile nav -->
+     <div class="mobile-drawer-container">
+        <nav class="mobile-drawer">
+            <button class="theme-change close-menu-icon" id="close-menu-icon">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                >
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+            <ul>
+                <li class="heading">MENU</li>
+                <li>MY BLOGS</li>
+                <li>PROJECTS</li>
+                <li>DOWNLOAD CV</li>
+                <li>ABOUT ME</li>
+                <li>MY STORY</li>
+                <li>HOME</li>
+            </ul>
+        </nav>
+     </div>
+     
 
 <script src="js/index.js"></script>
 </body>

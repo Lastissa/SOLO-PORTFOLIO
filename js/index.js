@@ -53,7 +53,7 @@ themeBtn.addEventListener('click', ()=>{
 
     const themeValue = document.documentElement.getAttribute('data-theme');
 
-    console.log(themeValue);
+    // console.log(themeValue);
     if (themeValue === 'light'){
         // Toggle from light to dark mode
         html.setAttribute('data-theme', 'dark');
@@ -69,3 +69,26 @@ themeBtn.addEventListener('click', ()=>{
 
 })
 
+const mobileNav = document.querySelector('.mobile-drawer-container');
+const openMenuBtn = document.getElementById('menu-icon');
+openMenuBtn.addEventListener('click', ()=>{
+    if (mobileNav){
+        mobileNav.style.display = 'flex';
+        mobileNav.style.top = 0;
+        mobileNav.style.right = 0;
+    }
+    else{
+        console.log('mobileNav is misbehaving')
+    }
+})
+
+const closeMenuBtn = document.getElementById('close-menu-icon');
+closeMenuBtn.addEventListener('click', ()=>{
+    if (mobileNav){
+        mobileNav.style.display = 'none';
+
+    }
+    else{
+        console.log('mobileNav is misbehaving')
+    }
+})

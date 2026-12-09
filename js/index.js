@@ -19,4 +19,3 @@ themeBtn.addEventListener('click', ()=>{
 
 })
 
-alert(document.documentElement.clientWidth);

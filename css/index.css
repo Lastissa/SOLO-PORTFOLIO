@@ -1,0 +1,74 @@
+/* mobile first design */
+
+:root{
+    --bg-color: white;
+    --text-color: black;
+    --text-light-color:#777777;
+    --link-color: blue;
+}
+
+
+html[data-theme="dark"]{
+    --bg-color: black;
+    --text-color: white;
+    --text-light-color:#bbbbbb;
+    --link-color: green;
+}
+
+body{
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+}
+
+*,*::before,*::after{
+    box-sizing: border-box;
+}
+
+a {
+    color: var(--link-color);
+}
+
+/*AUTO HIDDEN CONTENT - MOBILE*/
+*[hidden]{
+    visibility: hidden;
+}
+
+*[hidden=false]{
+    visibility: visible;
+}
+
+.hero-image{
+    width: 50px;
+    height: 50px;
+}
+
+.main-header{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    border-bottom: 1px solid var(--text-light-color);
+}
+
+.menu-nav{
+    display: flex;
+    gap: 20px;
+    padding: 20px;    
+}
+
+.main-nav-child{
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+#theme-change{
+    margin: 10px;
+    background-color: var(--bg-color);
+    border-style: none;
+}
+
+

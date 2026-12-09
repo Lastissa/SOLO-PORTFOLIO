@@ -9,13 +9,17 @@ const themeKey = 'issa-portfolio-theme-data';
 // Set Theme Based on the one already in localstorage
 function setLocalThemeData(){
     const current_theme = localStorage.getItem(themeKey);
+    console.log(current_theme);
     if (!current_theme){
         updateThemeLocalStorage('light')
         updateThemeImage('light')
+        html.setAttribute('data-theme', 'light');
     }
     else{
         updateThemeLocalStorage(current_theme);
         updateThemeImage('light')
+        html.setAttribute('data-theme', current_theme);
+
 
     }
 }

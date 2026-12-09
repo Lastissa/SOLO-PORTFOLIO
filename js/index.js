@@ -1,20 +1,70 @@
 const html = document.documentElement
 
 const themeBtn = document.getElementById('theme-change');
+const themeImg = themeBtn.getElementsByTagName('img')[0]
+
+
+const themeKey = 'issa-portfolio-theme-data';
+
+// Set Theme Based on the one already in localstorage
+function setLocalThemeData(){
+    const current_theme = localStorage.getItem(themeKey);
+    if (!current_theme){
+        updateThemeLocalStorage('light')
+        updateThemeImage('light')
+    }
+    else{
+        updateThemeLocalStorage(current_theme);
+        updateThemeImage('light')
+
+    }
+}
+
+setLocalThemeData()
+
+
+// Update image based on what current theme is
+function updateThemeImage(currentThemeValue){
+    if (currentThemeValue === 'light'){
+        themeImg.setAttribute('src', 'images/dark-mode.svg');
+    }
+    else if(currentThemeValue==='dark'){
+        themeImg.setAttribute('src', 'images/light-mode.svg');
+    }
+    else{
+        throw new Error('invalid theme color');
+    }
+}
+
+// Update Localstorage to what the latest value of the theme is
+function updateThemeLocalStorage(currentThemeValue){
+    if (currentThemeValue === 'light'){
+        localStorage.setItem(themeKey, 'light');
+    }
+    else if(currentThemeValue === 'dark'){
+        localStorage.setItem(themeKey, 'dark');
+    }
+    else{
+        throw new Error('invalid theme color')
+    }
+}
+
 themeBtn.addEventListener('click', ()=>{
 
-    const themeMode = document.documentElement.getAttribute('data-theme');
-    const themeImg = themeBtn.getElementsByTagName('img')[0]
+    const themeValue = document.documentElement.getAttribute('data-theme');
 
-    if (themeMode === 'light'){
+    console.log(themeValue);
+    if (themeValue === 'light'){
         // Toggle from light to dark mode
         html.setAttribute('data-theme', 'dark');
-        themeImg.setAttribute('src', 'images/light-mode.svg');
+        updateThemeImage('dark');
+        updateThemeLocalStorage('dark')
     }
     else{
         // Toggle from dark mode to light mode
         html.setAttribute('data-theme', 'light');
-        themeImg.setAttribute('src', 'images/dark-mode.svg');
+        updateThemeImage('light');
+        updateThemeLocalStorage('light')
     }
 
 })
